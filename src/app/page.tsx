@@ -1,3 +1,13 @@
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+
 export default function Home() {
-  return <main className="flex-1" />;
+  return (
+    <>
+      <Navbar />
+      <main className="flex-1">
+      </main>
+      <Footer />
+    </>
+  );
 }
