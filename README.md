@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Elizabeth Asaasim — Portfolio
 
-## Getting Started
+Personal portfolio for Elizabeth Asaasim, penetration tester and offensive security practitioner based in Accra, Ghana.
 
-First, run the development server:
+Built with **Next.js 16**, **React 19**, **TypeScript** and **Tailwind CSS v4**.
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editing content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All content lives in `src/data/`, so updating the site never means touching components:
 
-## Learn More
+| File | What it holds |
+| --- | --- |
+| `profile.ts` | Name, role, bio, location, email, social links, nav items, hero stats |
+| `skills.ts` | Skill groups |
+| `experience.ts` | Experience timeline |
+| `projects.ts` | Project cards |
+| `highlights.ts` | Awards, talks, communities |
 
-To learn more about Next.js, take a look at the following resources:
+To add a photo, put it in `public/` and set `photo` in `profile.ts`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/                 # layout, page, global styles
+├── components/
+│   ├── layout/          # Navbar, MobileMenu, Footer
+│   ├── sections/        # One file per page section
+│   ├── hero/            # TerminalCard, TerminalLine, HeroStats
+│   ├── about/           # ProfileCard
+│   ├── skills/          # SkillCard
+│   ├── experience/      # TimelineItem
+│   ├── projects/        # ProjectCard
+│   ├── highlights/      # HighlightCard
+│   └── ui/              # Container, Section, Button, Card, Tag, Icon, Reveal...
+├── data/                # Site content
+├── hooks/               # useReveal (scroll animation)
+└── types/               # Shared TypeScript types
+```
 
-## Deploy on Vercel
+## Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Push to GitHub and import the repo on [Vercel](https://vercel.com/new). No environment variables needed.
