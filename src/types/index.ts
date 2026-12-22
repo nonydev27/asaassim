@@ -1,3 +1,5 @@
+import type { StaticImageData } from "next/image";
+
 export type SocialLink = {
   label: string;
   href: string;
@@ -16,7 +18,11 @@ export type Profile = {
   intro: string;
   about: string[];
   email?: string;
-  photo?: string;
+  photos: {
+    portrait: StaticImageData;
+    speaking: StaticImageData;
+    candid: StaticImageData;
+  };
   socials: SocialLink[];
 };
 

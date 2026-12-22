@@ -20,7 +20,7 @@ export const highlights: Highlight[] = [
   {
     kind: "Community",
     title: "Women in CyberSecurity (WiCyS)",
-    organisation: "Member",
+    organisation: "West Africa affiliate",
     description:
       "Part of a global community supporting the recruitment, retention and advancement of women in cybersecurity.",
   },

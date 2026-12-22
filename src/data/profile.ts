@@ -1,12 +1,15 @@
 import type { NavItem, Profile, Stat } from "@/types";
+import portrait from "../../public/images/elizabeth/portrait-campus.jpg";
+import speaking from "../../public/images/elizabeth/speaking.jpg";
+import candid from "../../public/images/elizabeth/smiling.jpg";
 
 // Everything personal lives here. Update this file to change the site content.
 export const profile: Profile = {
-  name: "Elizabeth Asaasim",
+  name: "Elizabeth Asaassim",
   firstName: "Elizabeth",
   initials: "EA",
   role: "Penetration Tester",
-  headline: ["Offensive Security", "WiCyS Member", "CyberGirls 3.0"],
+  headline: ["Offensive Security", "WiCyS West Africa", "CyberGirls 3.0"],
   location: "Accra, Ghana",
   company: "CYBERTEQ",
   education: "Kwame Nkrumah University of Science and Technology (KNUST)",
@@ -16,12 +19,13 @@ export const profile: Profile = {
     "I'm a penetration tester based in Accra, Ghana, working in offensive security at CYBERTEQ. My job is to think like an attacker: find the weak spots in systems and applications before someone with worse intentions does.",
     "Alongside testing, I do code review, reading through source code to catch security issues early, when they are cheapest to fix.",
     "Before security, I built a solid background in social media management. It taught me how people share information online, and it gives me a practical eye for how much an attacker can learn from what we post.",
-    "I studied at KNUST, I'm a member of Women in CyberSecurity (WiCyS) and an alumna of the CyberGirls 3.0 fellowship. I care about getting more women into cybersecurity and helping everyday people stay safe online.",
+    "I studied at KNUST, I'm part of Women in CyberSecurity (WiCyS) West Africa and an alumna of the CyberGirls 3.0 fellowship. I care about getting more women into cybersecurity and helping everyday people stay safe online.",
   ],
   // TODO: add her contact email, e.g. email: "name@example.com"
   email: "",
-  // TODO: add a photo to /public (e.g. /elizabeth.jpg) and set it here
-  photo: "",
+  // Photos live in public/images/elizabeth/. Static imports give Next.js
+  // their size and a blur placeholder for free.
+  photos: { portrait, speaking, candid },
   socials: [
     // TODO: replace with her real profile URLs
     // { label: "LinkedIn", href: "https://www.linkedin.com/in/<her-handle>", icon: "linkedin" },
