@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { navItems, profile } from "@/data/profile";
 import Container from "@/components/ui/Container";
 import Icon from "@/components/ui/Icon";
@@ -8,13 +8,30 @@ import MobileMenu from "./MobileMenu";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line/60 bg-bg/80 backdrop-blur">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled || open ? "border-b border-line/60 bg-bg/75 backdrop-blur-lg" : "border-b border-transparent"
+      }`}
+    >
       <Container className="flex h-16 items-center justify-between">
-        <a href="#top" className="font-mono text-sm font-semibold">
-          <span className="text-accent">~/</span>
-          {profile.firstName.toLowerCase()}
+        <a href="#top" className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-accent to-amber font-display text-lg text-bg">
+            {profile.initials[0]}
+          </span>
+          <span className="font-mono text-sm font-semibold">
+            <span className="text-accent">~/</span>
+            {profile.firstName.toLowerCase()}
+          </span>
         </a>
 
         <nav aria-label="Main" className="hidden md:block">

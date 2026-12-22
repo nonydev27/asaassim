@@ -4,7 +4,7 @@ type TagProps = {
 
 export default function Tag({ children }: TagProps) {
   return (
-    <span className="rounded border border-line bg-surface-2 px-2.5 py-1 font-mono text-xs text-muted">
+    <span className="inline-block rounded-full border border-line bg-surface-2 px-3 py-1 font-mono text-xs text-muted transition-colors hover:border-accent/50 hover:text-ink">
       {children}
     </span>
   );

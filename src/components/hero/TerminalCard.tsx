@@ -4,12 +4,12 @@ import TerminalLine from "./TerminalLine";
 // A decorative terminal window that introduces Elizabeth "hacker style".
 export default function TerminalCard() {
   return (
-    <div className="overflow-hidden rounded-xl border border-line bg-surface shadow-2xl shadow-accent/5">
+    <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl shadow-black/40">
       <div className="flex items-center gap-2 border-b border-line bg-surface-2 px-4 py-3">
         <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
         <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
         <span className="h-3 w-3 rounded-full bg-[#28c840]" />
-        <span className="ml-3 font-mono text-xs text-muted">elizabeth@kali: ~</span>
+        <span className="ml-3 font-mono text-xs text-muted">elizabeth@kali: ~/about</span>
       </div>
 
       <div className="space-y-4 p-5 font-mono text-sm leading-relaxed">
@@ -18,7 +18,7 @@ export default function TerminalCard() {
         <TerminalLine command="ls ./community" output={profile.headline.join("  ")} />
         <TerminalLine command="cat location.txt" output={profile.location} />
         <p>
-          <span className="text-accent">$</span> <span className="cursor">▋</span>
+          <span className="text-leaf">$</span> <span className="cursor">▋</span>
         </p>
       </div>
     </div>

@@ -1,6 +1,6 @@
-# Elizabeth Asaasim — Portfolio
+# Elizabeth Asaassim — Portfolio
 
-Personal portfolio for Elizabeth Asaasim, penetration tester and offensive security practitioner based in Accra, Ghana.
+Personal portfolio for Elizabeth Asaassim, penetration tester and offensive security practitioner based in Accra, Ghana.
 
 Built with **Next.js 16**, **React 19**, **TypeScript** and **Tailwind CSS v4**.
 
@@ -25,7 +25,7 @@ All content lives in `src/data/`, so updating the site never means touching comp
 | `projects.ts` | Project cards |
 | `highlights.ts` | Awards, talks, communities |
 
-To add a photo, put it in `public/` and set `photo` in `profile.ts`.
+Photos live in `public/images/elizabeth/` and are imported in `profile.ts` (`photos.portrait` for the hero, `photos.candid` for About, `photos.speaking` for Highlights). To swap one, replace the file or change the import.
 
 ## Project structure
 
@@ -35,13 +35,13 @@ src/
 ├── components/
 │   ├── layout/          # Navbar, MobileMenu, Footer
 │   ├── sections/        # One file per page section
-│   ├── hero/            # TerminalCard, TerminalLine, HeroStats
+│   ├── hero/            # HeroPortrait, TypedRoles, SkillMarquee, HeroStats, TerminalCard
 │   ├── about/           # ProfileCard
 │   ├── skills/          # SkillCard
 │   ├── experience/      # TimelineItem
 │   ├── projects/        # ProjectCard
 │   ├── highlights/      # HighlightCard
-│   └── ui/              # Container, Section, Button, Card, Tag, Icon, Reveal...
+│   └── ui/              # Container, Section, Button, Card, Tag, Icon, Reveal, Spotlight...
 ├── data/                # Site content
 ├── hooks/               # useReveal (scroll animation)
 └── types/               # Shared TypeScript types

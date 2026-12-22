@@ -7,7 +7,7 @@ export default function TerminalLine({ command, output }: TerminalLineProps) {
   return (
     <div>
       <p>
-        <span className="text-accent">$</span> {command}
+        <span className="text-leaf">$</span> {command}
       </p>
       <p className="text-muted">{output}</p>
     </div>
