@@ -1,22 +1,18 @@
 @import "tailwindcss";
 
-/* Colour tokens: deep ink with warm accents taken from Ankara prints
-   (rose, amber, green), so the "hacker" theme feels personal, not generic. */
+/* Colour tokens: a calm, dark security-console theme with one green accent */
 @theme inline {
-  --color-bg: #0b0910;
-  --color-surface: #13111a;
-  --color-surface-2: #1b1824;
-  --color-line: #2a2535;
-  --color-ink: #f5efe8;
-  --color-muted: #a59eb1;
-  --color-accent: #ff5c8a;
-  --color-accent-soft: #ff5c8a1f;
-  --color-amber: #ffb547;
-  --color-leaf: #3ddc97;
-  --color-warn: #ffb547;
+  --color-bg: #070b0f;
+  --color-surface: #0c1218;
+  --color-surface-2: #111a22;
+  --color-line: #1c2933;
+  --color-ink: #e6edf3;
+  --color-muted: #8b9aa8;
+  --color-accent: #3ddc97;
+  --color-accent-soft: #3ddc971a;
+  --color-warn: #f5c451;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-display-serif);
 }
 
 html {
@@ -34,31 +30,6 @@ body {
   color: var(--color-bg);
 }
 
-/* Rose → amber → green, used for headline words and frames */
-.text-gradient {
-  background: linear-gradient(100deg, var(--color-accent), var(--color-amber) 55%, var(--color-leaf));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.ring-gradient {
-  background: conic-gradient(
-    from 200deg,
-    var(--color-accent),
-    var(--color-amber),
-    var(--color-leaf),
-    var(--color-accent)
-  );
-}
-
-/* Soft glowing blobs behind the hero */
-.glow {
-  filter: blur(90px);
-  opacity: 0.35;
-  border-radius: 9999px;
-}
-
 /* Faint grid behind the page */
 .bg-grid {
   background-image:
@@ -68,15 +39,46 @@ body {
   mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
 }
 
-/* Kente-style diagonal stripes for decorative strips */
-.pattern-ankara {
-  background: repeating-linear-gradient(
-    135deg,
-    var(--color-accent) 0 10px,
-    var(--color-amber) 10px 20px,
-    var(--color-leaf) 20px 30px,
-    var(--color-bg) 30px 34px
-  );
+/* Corner brackets, like a camera viewfinder, around photos */
+.brackets {
+  position: relative;
+}
+.brackets::before,
+.brackets::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: var(--color-accent);
+  pointer-events: none;
+  z-index: 2;
+}
+.brackets::before {
+  top: -8px;
+  left: -8px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+.brackets::after {
+  right: -8px;
+  bottom: -8px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+}
+
+/* A single slow scan line passing over the hero photo */
+@keyframes scan {
+  0% {
+    transform: translateY(-10%);
+  }
+  100% {
+    transform: translateY(1100%);
+  }
+}
+.scanline {
+  height: 9%;
+  background: linear-gradient(to bottom, transparent, #3ddc9722, transparent);
+  animation: scan 5s linear infinite;
 }
 
 /* Card that lights up under the cursor (position set by Spotlight.tsx) */
@@ -91,8 +93,8 @@ body {
   z-index: -1;
   border-radius: inherit;
   background: radial-gradient(
-    420px circle at var(--x, 50%) var(--y, 50%),
-    #ff5c8a14,
+    380px circle at var(--x, 50%) var(--y, 50%),
+    #3ddc970f,
     transparent 45%
   );
   opacity: 0;
@@ -112,44 +114,18 @@ body {
   animation: blink 1s step-end infinite;
 }
 
-/* Gentle floating badges */
-@keyframes float {
+/* Status dot pulse */
+@keyframes pulse-dot {
   0%,
   100% {
-    transform: translateY(0);
+    box-shadow: 0 0 0 0 #3ddc9766;
   }
   50% {
-    transform: translateY(-8px);
+    box-shadow: 0 0 0 6px #3ddc9700;
   }
 }
-.float {
-  animation: float 6s ease-in-out infinite;
-}
-.float-delay {
-  animation-delay: -3s;
-}
-
-/* Infinite marquee */
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee {
-  animation: marquee 40s linear infinite;
-}
-.marquee-mask {
-  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-}
-
-/* Slowly turning gradient ring around the portrait */
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-.spin-slow {
-  animation: spin 14s linear infinite;
+.pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
 }
 
 /* Scroll reveal */
@@ -157,8 +133,8 @@ body {
   opacity: 0;
   transform: translateY(16px);
   transition:
-    opacity 0.7s ease,
-    transform 0.7s ease;
+    opacity 0.6s ease,
+    transform 0.6s ease;
 }
 .reveal.is-visible {
   opacity: 1;
@@ -175,9 +151,11 @@ body {
     transition: none;
   }
   .cursor,
-  .float,
-  .marquee,
-  .spin-slow {
+  .scanline,
+  .pulse-dot {
     animation: none;
+  }
+  .scanline {
+    display: none;
   }
 }

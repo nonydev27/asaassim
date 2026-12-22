@@ -7,7 +7,8 @@ import Experience from "@/components/sections/Experience";
 import Projects from "@/components/sections/Projects";
 import Highlights from "@/components/sections/Highlights";
 import Contact from "@/components/sections/Contact";
-import SkillMarquee from "@/components/hero/SkillMarquee";
+import Mentorship from "@/components/sections/Mentorship";
+import News from "@/components/sections/News";
 import Spotlight from "@/components/ui/Spotlight";
 
 export default function Home() {
@@ -16,12 +17,13 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <Hero />
-        <SkillMarquee />
         <About />
         <Skills />
         <Experience />
         <Projects />
         <Highlights />
+        <Mentorship />
+        <News />
         <Contact />
       </main>
       <Footer />

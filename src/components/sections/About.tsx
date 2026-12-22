@@ -10,7 +10,7 @@ export default function About() {
     <Section id="about" index="01" title="About" subtitle="A little about who I am and what I do.">
       <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
         <div>
-          <p className="font-display text-3xl leading-snug text-ink">{lead}</p>
+          <p className="text-xl leading-relaxed text-ink">{lead}</p>
           <div className="mt-6 space-y-5 leading-relaxed text-muted">
             {rest.map((paragraph) => (
               <p key={paragraph.slice(0, 24)}>{paragraph}</p>

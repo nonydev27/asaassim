@@ -40,7 +40,7 @@ export default function TypedRoles({ words }: TypedRolesProps) {
       <span className="sr-only">{words.join(", ")}</span>
       <span aria-hidden="true">
         {words[index].slice(0, length)}
-        <span className="cursor text-amber">▋</span>
+        <span className="cursor text-accent">▋</span>
       </span>
     </span>
   );

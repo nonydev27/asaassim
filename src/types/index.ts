@@ -67,3 +67,18 @@ export type Highlight = {
   date?: string;
   description: string;
 };
+
+export type NewsItem = {
+  title: string;
+  link: string;
+  date: string;
+  summary: string;
+  source: string;
+  category: "Cybersecurity" | "Tech";
+};
+
+export type Mentorship = {
+  intro: string;
+  pillars: { title: string; description: string }[];
+  note: { quote: string; from: string };
+};

@@ -25,8 +25,8 @@ export default function Navbar() {
     >
       <Container className="flex h-16 items-center justify-between">
         <a href="#top" className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-accent to-amber font-display text-lg text-bg">
-            {profile.initials[0]}
+          <span className="flex h-8 w-8 items-center justify-center rounded-md border border-accent/40 bg-accent-soft font-mono text-xs font-semibold text-accent">
+            {profile.initials}
           </span>
           <span className="font-mono text-sm font-semibold">
             <span className="text-accent">~/</span>
@@ -34,8 +34,8 @@ export default function Navbar() {
           </span>
         </a>
 
-        <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex gap-7 text-sm text-muted">
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex gap-6 text-sm text-muted">
             {navItems.map((item) => (
               <li key={item.href}>
                 <a href={item.href} className="transition-colors hover:text-accent">
@@ -52,7 +52,7 @@ export default function Navbar() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
-          className="rounded-md p-2 text-muted hover:text-ink md:hidden"
+          className="rounded-md p-2 text-muted hover:text-ink lg:hidden"
         >
           <Icon name={open ? "close" : "menu"} />
         </button>

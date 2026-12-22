@@ -24,6 +24,8 @@ All content lives in `src/data/`, so updating the site never means touching comp
 | `experience.ts` | Experience timeline |
 | `projects.ts` | Project cards |
 | `highlights.ts` | Awards, talks, communities |
+| `mentorship.ts` | Mentorship section and the thank-you note |
+| `news.ts` | RSS/Atom feeds for the live News carousel (cached hourly, see `src/lib/news.ts`) |
 
 Photos live in `public/images/elizabeth/` and are imported in `profile.ts` (`photos.portrait` for the hero, `photos.candid` for About, `photos.speaking` for Highlights). To swap one, replace the file or change the import.
 
@@ -35,7 +37,8 @@ src/
 ├── components/
 │   ├── layout/          # Navbar, MobileMenu, Footer
 │   ├── sections/        # One file per page section
-│   ├── hero/            # HeroPortrait, TypedRoles, SkillMarquee, HeroStats, TerminalCard
+│   ├── hero/            # HeroPortrait, ScrambleText, TypedRoles, HeroStats, TerminalCard
+│   ├── news/            # NewsCarousel
 │   ├── about/           # ProfileCard
 │   ├── skills/          # SkillCard
 │   ├── experience/      # TimelineItem
@@ -43,6 +46,7 @@ src/
 │   ├── highlights/      # HighlightCard
 │   └── ui/              # Container, Section, Button, Card, Tag, Icon, Reveal, Spotlight...
 ├── data/                # Site content
+├── lib/                 # news.ts: fetches and parses the news feeds
 ├── hooks/               # useReveal (scroll animation)
 └── types/               # Shared TypeScript types
 ```

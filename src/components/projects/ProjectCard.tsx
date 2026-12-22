@@ -12,7 +12,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
     <Card className="flex flex-col">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h3 className="font-display text-3xl">{project.title}</h3>
+          <h3 className="text-xl font-semibold">{project.title}</h3>
           <p className="mt-1 font-mono text-xs text-muted">{project.subtitle}</p>
         </div>
         {project.badge && (

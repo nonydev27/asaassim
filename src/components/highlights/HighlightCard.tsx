@@ -6,9 +6,9 @@ type HighlightCardProps = {
 };
 
 const kindStyles: Record<Highlight["kind"], string> = {
-  Award: "text-amber border-amber/30 bg-amber/10",
-  Speaking: "text-accent border-accent/30 bg-accent/10",
-  Community: "text-leaf border-leaf/30 bg-leaf/10",
+  Award: "text-warn border-warn/30 bg-warn/10",
+  Speaking: "text-accent border-accent/30 bg-accent-soft",
+  Community: "text-accent border-accent/30 bg-accent-soft",
   Fellowship: "text-ink border-line bg-surface-2",
 };
 
@@ -17,7 +17,7 @@ export default function HighlightCard({ highlight }: HighlightCardProps) {
     <Card>
       <div className="flex items-center justify-between gap-4">
         <span
-          className={`rounded-full border px-2.5 py-0.5 font-mono text-[0.7rem] tracking-wider uppercase ${kindStyles[highlight.kind]}`}
+          className={`rounded border px-2 py-0.5 font-mono text-[0.7rem] tracking-wider uppercase ${kindStyles[highlight.kind]}`}
         >
           {highlight.kind}
         </span>

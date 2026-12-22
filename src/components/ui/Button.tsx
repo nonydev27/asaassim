@@ -6,8 +6,7 @@ type ButtonProps = {
 };
 
 const styles = {
-  primary:
-    "bg-gradient-to-r from-accent to-amber text-bg shadow-lg shadow-accent/20 hover:shadow-accent/40 hover:brightness-110",
+  primary: "bg-accent text-bg hover:bg-accent/90",
   outline: "border border-line text-ink hover:border-accent hover:text-accent",
 };
 
@@ -16,7 +15,7 @@ export default function Button({ href, children, variant = "primary", external }
     <a
       href={href}
       {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-      className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${styles[variant]}`}
+      className={`inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${styles[variant]}`}
     >
       {children}
     </a>

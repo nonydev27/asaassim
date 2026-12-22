@@ -6,7 +6,7 @@ type MobileMenuProps = {
 
 export default function MobileMenu({ onNavigate }: MobileMenuProps) {
   return (
-    <nav id="mobile-menu" aria-label="Mobile" className="border-t border-line bg-bg md:hidden">
+    <nav id="mobile-menu" aria-label="Mobile" className="border-t border-line bg-bg lg:hidden">
       <ul className="flex flex-col px-4 py-3">
         {navItems.map((item) => (
           <li key={item.href}>
