@@ -21,8 +21,7 @@ export const profile: Profile = {
     "Before security, I built a solid background in social media management. It taught me how people share information online, and it gives me a practical eye for how much an attacker can learn from what we post.",
     "I studied at KNUST, I'm part of Women in CyberSecurity (WiCyS) West Africa and an alumna of the CyberGirls 3.0 fellowship. I care about getting more women into cybersecurity and helping everyday people stay safe online.",
   ],
-  // TODO: add her contact email, e.g. email: "name@example.com"
-  email: "",
+  email: "asaasimelizabeth30@gmail.com",
   // Photos live in public/images/elizabeth/. Static imports give Next.js
   // their size and a blur placeholder for free.
   photos: { portrait, speaking, candid },
