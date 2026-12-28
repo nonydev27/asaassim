@@ -3,7 +3,7 @@ import type { StaticImageData } from "next/image";
 export type SocialLink = {
   label: string;
   href: string;
-  icon: "linkedin" | "github" | "mail" | "x" | "globe";
+  icon: "linkedin" | "github" | "mail" | "x" | "tiktok" | "snapchat" | "globe";
 };
 
 export type Profile = {

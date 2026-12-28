@@ -26,9 +26,11 @@ export const profile: Profile = {
   // their size and a blur placeholder for free.
   photos: { portrait, speaking, candid },
   socials: [
-    // TODO: replace with her real profile URLs
+    { label: "X", href: "https://x.com/Asaassim", icon: "x" },
+    { label: "TikTok", href: "https://www.tiktok.com/@asaassim", icon: "tiktok" },
+    { label: "Snapchat", href: "https://www.snapchat.com/@asaassim", icon: "snapchat" },
+    // TODO: add LinkedIn once her exact profile URL is confirmed
     // { label: "LinkedIn", href: "https://www.linkedin.com/in/<her-handle>", icon: "linkedin" },
-    // { label: "GitHub", href: "https://github.com/<her-handle>", icon: "github" },
   ],
 };
 
