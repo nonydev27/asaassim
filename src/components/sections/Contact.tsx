@@ -27,7 +27,7 @@ export default function Contact() {
           )}
           {primaryLink && (
             <Button href={primaryLink.href} variant="outline" external>
-              <Icon name={primaryLink.icon} className="h-4 w-4" /> {primaryLink.label}
+              <Icon name={primaryLink.icon} className="h-4 w-4" /> Follow on {primaryLink.label}
             </Button>
           )}
         </div>
