@@ -17,10 +17,4 @@ export const mentorship: Mentorship = {
       description: "Showing up in WiCyS West Africa and the CyberGirls alumni network to support others.",
     },
   ],
-  // TODO: make this note your own: it's your thank-you to her.
-  note: {
-    quote:
-      "Thank you for the patience, the honest feedback and for showing me what this field can look like. This site is a small thank-you from one of the people you've lifted up.",
-    from: "One of her mentees",
-  },
 };

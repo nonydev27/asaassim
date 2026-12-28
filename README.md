@@ -24,7 +24,7 @@ All content lives in `src/data/`, so updating the site never means touching comp
 | `experience.ts` | Experience timeline |
 | `projects.ts` | Project cards |
 | `highlights.ts` | Awards, talks, communities |
-| `mentorship.ts` | Mentorship section and the thank-you note |
+| `mentorship.ts` | Mentorship section |
 | `news.ts` | RSS/Atom feeds for the live News carousel (cached hourly, see `src/lib/news.ts`) |
 
 Photos live in `public/images/elizabeth/` and are imported in `profile.ts` (`photos.portrait` for the hero, `photos.candid` for About, `photos.speaking` for Highlights). To swap one, replace the file or change the import.

@@ -80,5 +80,4 @@ export type NewsItem = {
 export type Mentorship = {
   intro: string;
   pillars: { title: string; description: string }[];
-  note: { quote: string; from: string };
 };
